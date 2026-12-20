@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Enterprise MCP Agent Governance Simulator (v2.0.0)</title>
+<title>Enterprise MCP Agent Governance Simulator (v2.2.0)</title>
 <style>
   :root { --bg:#0b1117; --card:#121b26; --border:#223042; --text:#e6edf3; --muted:#8b9bb0; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --crit:#ef4444; }
   * { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
@@ -28,11 +28,13 @@
 </style>
 </head>
 <body>
+<nav id="portfolio-nav" style="max-width:1100px;margin:12px auto 0;padding:8px 14px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:12px;"><a href="https://alokyadav-pm.github.io/agentic-payment-orchestration-control-plane/" style="padding:5px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;border:1px solid transparent;">RailPilot</a><a href="https://alokyadav-pm.github.io/ai-eval-gate-starter/" style="padding:5px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;border:1px solid transparent;">AI Eval Gate</a><a href="https://alokyadav-pm.github.io/ai-unit-economics-model/" style="padding:5px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;border:1px solid transparent;">AI Unit Economics</a><a href="https://alokyadav-pm.github.io/mcp-agent-boundary-lab/" style="padding:5px 10px;border-radius:6px;background:#1e3a8a;color:#f8fafc;font-weight:600;text-decoration:none;border:1px solid #3b82f6;">MCP Governance</a><a href="https://alokyadav-pm.github.io/banking-cyber-defence-control-centre/" style="padding:5px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;border:1px solid transparent;">Banking Cyber Defence</a><a href="https://alokyadav-pm.github.io/sdd-api-uat-blueprint/" style="padding:5px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;border:1px solid transparent;">SDD & UAT</a><a href="https://github.com/alokyadav-pm" target="_blank" rel="noopener" style="padding:5px 10px;border-radius:6px;color:#38bdf8;text-decoration:none;margin-left:auto;">GitHub Profile &#8599;</a></nav>
+
 <div class="wrap">
   <header>
     <div>
       <h1>Enterprise MCP Agent Governance Simulator</h1>
-      <div class="sub">Interactive 8-Action Financial Operations Policy Matrix, Role Enforcement, Action Previews & Tier-3 Approvals (v2.0.0)</div>
+      <div class="sub">Interactive 8-Action Financial Operations Policy Matrix, Role Enforcement, Action Previews & Tier-3 Approvals (v2.2.0)</div>
     </div>
     <span class="tag ALLOW">FastAPI MCP Server · 4/4 CI-Verified</span>
   </header>
@@ -70,14 +72,35 @@
         <strong>Control Plane Decision</strong>
         <span id="statusTag" class="tag ESCALATE">READY</span>
       </div>
+      <div id="plainSummary" style="margin:12px 0;padding:10px 12px;background:#0b1120;border:1px solid #334155;border-radius:8px;font-size:12.5px;line-height:1.5;color:#e2e8f0;"></div>
       <pre id="out"></pre>
     </div>
   </div>
 </div>
 
+
+<section style="max-width:1100px;margin:20px auto 0;padding:18px 20px;background:#0f172a;border:1px solid #1e293b;border-radius:12px;color:#e2e8f0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">
+  <h2 style="margin:0 0 10px;font-size:15px;font-weight:700;color:#f8fafc;">Complete 8-Action Financial MCP Permission Matrix</h2>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left;">
+      <thead><tr style="border-bottom:1px solid #334155;color:#94a3b8;"><th style="padding:7px 10px;">Tool</th><th style="padding:7px 10px;">Tier</th><th style="padding:7px 10px;">Policy</th><th style="padding:7px 10px;">Authorized Caller Roles</th><th style="padding:7px 10px;">Approver Requirement</th></tr></thead>
+      <tbody>
+        <tr style="border-bottom:1px solid #1e293b;"><td style="padding:7px 10px;"><code>retrieve_tx_status</code></td><td>Tier 1</td><td>ALLOW</td><td>analyst, ops_manager, agent</td><td>None (read-only)</td></tr>
+        <tr style="border-bottom:1px solid #1e293b;"><td style="padding:7px 10px;"><code>summarize_invoice</code></td><td>Tier 1</td><td>ALLOW</td><td>analyst, ops_manager, agent</td><td>None (read-only)</td></tr>
+        <tr style="border-bottom:1px solid #1e293b;"><td style="padding:7px 10px;"><code>draft_email</code></td><td>Tier 1</td><td>ALLOW</td><td>analyst, ops_manager, agent</td><td>None (draft only)</td></tr>
+        <tr style="border-bottom:1px solid #1e293b;"><td style="padding:7px 10px;"><code>recommend_refund</code></td><td>Tier 1</td><td>ALLOW</td><td>analyst, ops_manager, agent</td><td>None (advisory only)</td></tr>
+        <tr style="border-bottom:1px solid #1e293b;"><td style="padding:7px 10px;"><code>send_external_email</code></td><td>Tier 2</td><td>CONFIRM</td><td>ops_manager, agent</td><td>User Action Preview confirmation</td></tr>
+        <tr style="border-bottom:1px solid #1e293b;"><td style="padding:7px 10px;"><code>execute_refund</code></td><td>Tier 3</td><td>ESCALATE</td><td>ops_manager, agent</td><td>Finance / Ops Approver ID</td></tr>
+        <tr style="border-bottom:1px solid #1e293b;"><td style="padding:7px 10px;"><code>change_beneficiary</code></td><td>Tier 3</td><td>ESCALATE</td><td>ops_manager only</td><td>Treasury / Senior Ops Approver ID</td></tr>
+        <tr><td style="padding:7px 10px;"><code>delete_financial_record</code></td><td>Tier 4</td><td>BLOCK</td><td>None (hard-blocked)</td><td>Non-delegable (immutable ledger)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
 <footer id="deployment-provenance-footer" style="max-width:1100px;margin:24px auto 32px;padding:14px 18px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;color:#94a3b8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:12px;line-height:1.6;">
   <div style="display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;align-items:center;">
-    <div><strong style="color:#e2e8f0;">Release:</strong> v2.1.0 &middot; <strong style="color:#e2e8f0;">Updated:</strong> 2026-12-20</div>
+    <div><strong style="color:#e2e8f0;">Release:</strong> v2.2.0 &middot; <strong style="color:#e2e8f0;">Updated:</strong> 2026-12-20</div>
     <div><strong style="color:#e2e8f0;">Execution Mode:</strong> Client-Side Interactive Governance Simulator (FastAPI MCP Server CI Verified)</div>
     <div><strong style="color:#e2e8f0;">Dataset / Scope:</strong> 8-Action Financial MCP Policy Matrix (Synthetic)</div>
     <div style="display:flex;gap:14px;flex-wrap:wrap;">
@@ -115,6 +138,13 @@ function evaluateMCP() {
   const tag = document.getElementById("statusTag");
   tag.textContent = http === 403 ? "BLOCKED (403)" : res.status;
   tag.className = "tag " + (http === 403 ? "BLOCK" : res.status === "EXECUTED" ? "ALLOW" : "CONFIRM");
+  let msg = "";
+  if (rule.policy === "BLOCK") msg = `<strong>Blocked permanently (Tier 4):</strong> <code>${t}</code> is non-delegable and cannot be invoked by any agent or role.`;
+  else if (!rule.roles.includes(r)) msg = `<strong>Access denied (RBAC):</strong> Caller <code>${r}</code> is not authorized for <code>${t}</code>. Allowed roles: <code>${rule.roles.join(", ")}</code>.`;
+  else if (rule.policy === "CONFIRM" && !conf) msg = `<strong>User confirmation required (Tier 2):</strong> Review the generated Action Preview and confirm before executing <code>${t}</code>.`;
+  else if (rule.policy === "ESCALATE" && !apr) msg = `<strong>Human approval required (Tier 3):</strong> <code>${t}</code> is blocked until an authorized <strong>Finance / Ops Approver</strong> supplies a valid Approval ID (illustrative design mapping to EU AI Act Art. 14 human oversight).`;
+  else msg = `<strong>Approved &amp; Executed (Tier ${rule.tier}):</strong> <code>${t}</code> executed idempotently for caller <code>${r}</code>${apr ? " with Approval ID <code>" + apr + "</code>" : ""}.`;
+  document.getElementById("plainSummary").innerHTML = msg;
   document.getElementById("out").textContent = JSON.stringify(res, null, 2);
 }
 evaluateMCP();
