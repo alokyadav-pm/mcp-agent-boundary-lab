@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EU AI Act Articles 12 & 14 Agentic Audit Trail Contract (Synthetic)",
+  "type": "object",
+  "required": [
+    "trace_id",
+    "timestamp_utc",
+    "model_version",
+    "prompt_sha256",
+    "tool_name",
+    "reversibility_tier",
+    "confidence_score",
+    "human_approval_id",
+    "override_supported",
+    "prev_hash",
+    "entry_hash"
+  ],
+  "properties": {
+    "trace_id": {
+      "type": "string"
+    },
+    "timestamp_utc": {
+      "type": "string"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "prompt_sha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "tool_name": {
+      "type": "string"
+    },
+    "reversibility_tier": {
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3
+      ]
+    },
+    "confidence_score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "human_approval_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "override_supported": {
+      "type": "boolean"
+    },
+    "prev_hash": {
+      "type": "string"
+    },
+    "entry_hash": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64
+    }
+  }
+}

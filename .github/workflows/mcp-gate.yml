@@ -10,3 +10,5 @@ jobs:
           python-version: "3.12"
       - name: Run MCP Boundary & A2A Verification
         run: python mcp/tool_registry_bench.py
+      - name: Verify EU AI Act (Art. 12 & 14) Audit-Trail Contract
+        run: python mcp/audit_trail_verifier.py

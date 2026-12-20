@@ -29,3 +29,8 @@ python mcp/tool_registry_bench.py
 
 ---
 *Disclaimer: 100% synthetic personal project created outside working hours on personal hardware. Not affiliated with any current or former employer.*
+
+
+## v2 Upgrade: EU AI Act (Articles 12 & 14) Audit-Trail & Human-Override Contract
+- **Live Compliance Report (GitHub Pages):** <a href="https://alokyadav-pm.github.io/mcp-agent-boundary-lab/"><b>View EU AI Act Audit-Trail Gate</b></a>
+- Enforces SHA-256 hash-chained audit logging (`model_version`, `prompt_sha256`, `confidence_score`, `human_approval_id`, `override_supported`) via `contracts/eu_ai_act_audit_schema.json` and `mcp/audit_trail_verifier.py`.
