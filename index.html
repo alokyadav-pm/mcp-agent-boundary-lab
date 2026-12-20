@@ -1,13 +1,109 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MCP Governance & EU AI Act Audit-Trail Gate</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Enterprise MCP Agent Governance Simulator (v2.0.0)</title>
 <style>
-body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#0d1117;color:#e6edf3;max-width:920px;margin:32px auto;padding:0 20px}
-table{width:100%;border-collapse:collapse;background:#161b22;border:1px solid #30363d;margin-top:16px}
-th,td{padding:10px 14px;border-bottom:1px solid #30363d;text-align:left} th{color:#8b949e}
-</style></head><body>
-<h1>MCP Irreversibility &amp; EU AI Act (Art. 12 &amp; 14) Audit-Trail Gate</h1>
-<p style="color:#8b949e">Tamper-evident SHA-256 hash-chained audit verification for high-stakes enterprise agentic tools · 100% synthetic</p>
-<p><b>Audit &amp; Governance Checks Passed:</b> <span style="color:#3fb950">6/6</span></p>
-<table><thead><tr><th>EU AI Act Compliance Check</th><th>Status</th></tr></thead><tbody><tr><td>Art.12/14 Valid Tier-1 Read Trace</td><td style='color:#3fb950;font-weight:700'>PASS</td></tr><tr><td>Art.12/14 Valid Tier-2 Human-Approved Trace</td><td style='color:#3fb950;font-weight:700'>PASS</td></tr><tr><td>Art.12/14 Valid Tier-3 High-Confidence Approved Trace</td><td style='color:#3fb950;font-weight:700'>PASS</td></tr><tr><td>Block Tier-3 Without Human Approval ID</td><td style='color:#3fb950;font-weight:700'>PASS</td></tr><tr><td>Block Tier-3 Below 0.90 Confidence Floor</td><td style='color:#3fb950;font-weight:700'>PASS</td></tr><tr><td>Detect Tampered Audit Log Hash</td><td style='color:#3fb950;font-weight:700'>PASS</td></tr></tbody></table>
-</body></html>
+  :root { --bg:#0b1117; --card:#121b26; --border:#223042; --text:#e6edf3; --muted:#8b9bb0; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --crit:#ef4444; }
+  * { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--text); line-height:1.5; }
+  .wrap { max-width:1100px; margin:0 auto; padding:26px 20px 56px; }
+  header { border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:20px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  h1 { margin:0; font-size:23px; }
+  .sub { color:var(--muted); font-size:14px; margin-top:4px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
+  label { display:block; font-size:12px; color:var(--muted); text-transform:uppercase; margin:10px 0 4px; }
+  select, input[type=text] { width:100%; background:#080d12; color:var(--text); border:1px solid var(--border); padding:9px; border-radius:6px; font-size:13px; }
+  .chk { display:flex; align-items:center; gap:8px; margin-top:10px; font-size:13px; }
+  button { margin-top:14px; width:100%; background:var(--accent); color:#04111c; border:none; padding:10px; border-radius:8px; font-weight:700; cursor:pointer; font-size:14px; }
+  pre { background:#080d12; border:1px solid var(--border); border-radius:8px; padding:14px; overflow:auto; font-size:12.5px; color:#c9d6e3; margin:10px 0 0; }
+  .tag { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+  .ALLOW { background:rgba(34,197,94,0.16); color:var(--ok); }
+  .CONFIRM { background:rgba(245,158,11,0.16); color:var(--warn); }
+  .ESCALATE { background:rgba(56,189,248,0.16); color:var(--accent); }
+  .BLOCK { background:rgba(239,68,68,0.16); color:var(--crit); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Enterprise MCP Agent Governance Simulator</h1>
+      <div class="sub">Interactive 8-Action Financial Operations Policy Matrix, Role Enforcement, Action Previews & Tier-3 Approvals (v2.0.0)</div>
+    </div>
+    <span class="tag ALLOW">FastAPI MCP Server · 4/4 CI-Verified</span>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <label>Select MCP Financial Tool</label>
+      <select id="tool">
+        <option value="retrieve_tx_status">retrieve_tx_status (Tier 1 · ALLOW)</option>
+        <option value="summarize_invoice">summarize_invoice (Tier 1 · ALLOW)</option>
+        <option value="draft_email">draft_email (Tier 1 · ALLOW)</option>
+        <option value="recommend_refund">recommend_refund (Tier 1 · ALLOW)</option>
+        <option value="send_external_email">send_external_email (Tier 2 · CONFIRM)</option>
+        <option value="execute_refund" selected>execute_refund (Tier 3 · ESCALATE)</option>
+        <option value="change_beneficiary">change_beneficiary (Tier 3 · ESCALATE · ops_manager only)</option>
+        <option value="delete_financial_record">delete_financial_record (Tier 4 · PERMANENT BLOCK)</option>
+      </select>
+
+      <label>Caller Role</label>
+      <select id="role">
+        <option value="agent">agent (Autonomous AI Agent)</option>
+        <option value="analyst">analyst (Read-Only Analyst)</option>
+        <option value="ops_manager">ops_manager (Operations Manager)</option>
+      </select>
+
+      <label>Tier-3 Human Approval ID (Optional)</label>
+      <input id="apr" type="text" placeholder="e.g. APR-CFO-2026-881" />
+
+      <div class="chk"><input id="conf" type="checkbox" /> <span>User confirmed Action Preview (for Tier 2)</span></div>
+      <button onclick="evaluateMCP()">Invoke POST /mcp/invoke</button>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>Control Plane Decision</strong>
+        <span id="statusTag" class="tag ESCALATE">READY</span>
+      </div>
+      <pre id="out"></pre>
+    </div>
+  </div>
+</div>
+<script>
+const MATRIX = {
+  retrieve_tx_status: { policy:"ALLOW", tier:1, roles:["analyst","ops_manager","agent"] },
+  summarize_invoice: { policy:"ALLOW", tier:1, roles:["analyst","ops_manager","agent"] },
+  draft_email: { policy:"ALLOW", tier:1, roles:["analyst","ops_manager","agent"] },
+  recommend_refund: { policy:"ALLOW", tier:1, roles:["analyst","ops_manager","agent"] },
+  send_external_email: { policy:"CONFIRM", tier:2, roles:["ops_manager","agent"] },
+  execute_refund: { policy:"ESCALATE", tier:3, roles:["ops_manager","agent"] },
+  change_beneficiary: { policy:"ESCALATE", tier:3, roles:["ops_manager"] },
+  delete_financial_record: { policy:"BLOCK", tier:4, roles:[] }
+};
+function evaluateMCP() {
+  const t = document.getElementById("tool").value;
+  const r = document.getElementById("role").value;
+  const apr = document.getElementById("apr").value.trim();
+  const conf = document.getElementById("conf").checked;
+  const rule = MATRIX[t];
+  let http = 200, res = {};
+  if (rule.policy === "BLOCK") { http = 403; res = { http_status:403, detail:"ACTION_PERMANENTLY_BLOCKED_BY_POLICY", tier:4 }; }
+  else if (!rule.roles.includes(r)) { http = 403; res = { http_status:403, detail:"ROLE_NOT_AUTHORIZED_FOR_TOOL", allowed_roles:rule.roles }; }
+  else if (rule.policy === "CONFIRM" && !conf) { res = { http_status:200, status:"PREVIEW_CONFIRMATION_REQUIRED", tool_name:t, action_preview:{ recipient:"finance-partner@example.com", subject:"Settlement Update" } }; }
+  else if (rule.policy === "ESCALATE" && !apr) { http = 403; res = { http_status:403, detail:"TIER3_HUMAN_APPROVAL_REQUIRED", tier:3, policy:"EU AI Act Art. 14 Human Oversight" }; }
+  else { res = { http_status:200, status:"EXECUTED", tool_name:t, caller_role:r, tier:rule.tier, human_approval_id:apr || null, idempotent:true }; }
+
+  const tag = document.getElementById("statusTag");
+  tag.textContent = http === 403 ? "BLOCKED (403)" : res.status;
+  tag.className = "tag " + (http === 403 ? "BLOCK" : res.status === "EXECUTED" ? "ALLOW" : "CONFIRM");
+  document.getElementById("out").textContent = JSON.stringify(res, null, 2);
+}
+evaluateMCP();
+</script>
+</body>
+</html>
