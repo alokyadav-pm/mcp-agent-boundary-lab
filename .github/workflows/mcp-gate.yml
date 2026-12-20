@@ -1,0 +1,12 @@
+name: MCP Safety & A2A Contract Gate
+on: [push, pull_request]
+jobs:
+  mcp-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run MCP Boundary & A2A Verification
+        run: python mcp/tool_registry_bench.py

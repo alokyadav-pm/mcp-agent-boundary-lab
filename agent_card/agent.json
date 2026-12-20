@@ -1,0 +1,15 @@
+{
+  "name": "AgentGuard Synthetic Order Ops Agent",
+  "version": "1.0.0",
+  "protocol": "A2A-v1-preview",
+  "description": "Synthetic order-operations specialist exposing bounded read/write capabilities with mandatory irreversibility gates.",
+  "capabilities": {
+    "streaming": true,
+    "human_in_the_loop_required_for": ["refund_execute", "account_delete", "wire_transfer"]
+  },
+  "skills": [
+    {"id": "order.lookup", "tier": "READ_ONLY", "auto_execute": true},
+    {"id": "shipment.reroute_draft", "tier": "REVERSIBLE_WRITE", "auto_execute": true, "undo_window_sec": 300},
+    {"id": "refund.execute", "tier": "IRREVERSIBLE_WRITE", "auto_execute": false}
+  ]
+}
